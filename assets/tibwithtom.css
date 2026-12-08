@@ -1,0 +1,240 @@
+/* Thème « Tom tibétain » : reprend la charte de tibwithtom.com */
+:root {
+  --encre: #221e1a;
+  --encre-douce: #5d554b;
+  --filet: #e2d8c5;
+  --grenat: #7b2232;
+  --grenat-fonce: #651b29;
+  --indigo: #1a2341;
+  --indigo-clair: #c9cedd;
+  --lin: #f1ebdf;
+  --or: #d4aa45;
+  --turquoise: #1d6f68;
+  --papier: #fbf9f5;
+  --font-body: "Source Sans 3", "Noto Serif Tibetan", system-ui, sans-serif;
+  --font-heading: "EB Garamond", "Noto Serif Tibetan", Georgia, serif;
+  --font-tib: "Noto Serif Tibetan", serif;
+}
+
+html body {
+  font-family: var(--font-body);
+  font-size: 17px;
+  color: var(--encre);
+  background: var(--papier);
+  padding: 0;
+}
+
+/* ---------- Barre du site ---------- */
+html body header.ttb-bar {
+  display: block;
+  color: var(--encre);
+  background: var(--papier);
+  border-bottom: 1px solid var(--filet);
+  margin: 0;
+  padding: 0;
+  text-align: left;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+.ttb-bar-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.ttb-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--encre);
+}
+.ttb-logo-mark {
+  width: 36px;
+  height: 36px;
+  border-radius: 4px;
+  background: var(--grenat);
+  color: var(--papier);
+  font-family: var(--font-tib);
+  font-size: 20px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ttb-logo-name {
+  font-family: var(--font-heading);
+  font-size: 22px;
+  font-weight: 500;
+}
+.ttb-nav {
+  display: flex;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+.ttb-nav a {
+  color: var(--encre-douce);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.ttb-nav a:hover { color: var(--grenat); }
+
+/* ---------- Pied de page ---------- */
+html body footer.ttb-footer {
+  padding: 0;
+  border: 0;
+  text-align: left;
+  font-family: var(--font-body);
+  background: var(--indigo);
+  color: var(--indigo-clair);
+  margin-top: 0;
+}
+.ttb-footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 15px;
+}
+.ttb-footer .ttb-logo { color: var(--papier); }
+.ttb-footer a { color: var(--or); text-decoration: none; }
+.ttb-footer a:hover { text-decoration: underline; }
+
+@media (max-width: 700px) {
+  .ttb-nav { display: none; }
+}
+
+/* ---------- Astrologie tibétaine : variables d'origine remappées ---------- */
+:root {
+  --parchemin: #fbf9f5;
+  --or-pale: #d4aa45;
+  --or-vif: #d4aa45;
+  --or-hover: rgba(212, 170, 69, 0.22);
+  --or-actif: #f6ecd0;
+  --gris-doux: #5d554b;
+  --gris-leger: #e2d8c5;
+  --tooltip-bg: rgba(26, 35, 65, 0.97);
+}
+
+/* Libellés : Source Sans 3 à la place de Segoe UI */
+html body .surtitre, html body .header-ornement, html body .bloc-titre,
+html body .table-header h2, html body #compteur, html body thead th,
+html body td .num, html body #filtre, html body .legende, html body .mot .tip,
+html body .carte-numero, html body .carte-pinyin, html body .carte-desc,
+html body .btn-entrer, html body .intro p {
+  font-family: var(--font-body);
+}
+
+/* Textes tibétains */
+html body #texte-tibetain, html body .tib, html body td.tib-cell,
+html body .carte-tib, html body .mot {
+  font-family: var(--font-tib);
+}
+
+/* ---------- En-tête ---------- */
+html body > header:not(.ttb-bar) {
+  background: var(--indigo);
+  padding: 48px 40px 44px;
+}
+html body > header:not(.ttb-bar) h1 {
+  font-family: var(--font-heading);
+  font-weight: 500;
+  color: var(--papier);
+}
+html body > header:not(.ttb-bar) h1 .tib { color: var(--or); }
+html body > header:not(.ttb-bar) .surtitre,
+html body > header:not(.ttb-bar) .header-ornement {
+  color: var(--indigo-clair);
+  opacity: 1;
+}
+html body > header:not(.ttb-bar) hgroup { border-left-color: var(--or); }
+html body > header:not(.ttb-bar) .filet { background: var(--or); }
+
+/* Page d'accueil : en-tête aligné à gauche comme le site */
+html body > header:not(.ttb-bar) .header-ornement { font-family: var(--font-tib); letter-spacing: 1px; text-transform: none; font-size: 15px; }
+html body > header:not(.ttb-bar) h1 { font-size: 46px; }
+html body > header:not(.ttb-bar) h1 .tib { font-size: 34px; line-height: 1.6; }
+
+/* ---------- Blocs ---------- */
+html body .bloc {
+  border-radius: 4px;
+  box-shadow: none;
+  border: 1px solid var(--filet);
+  border-top: 3px solid var(--grenat);
+}
+html body .bloc-titre {
+  color: var(--grenat);
+  font-weight: 600;
+  border-bottom-color: var(--filet);
+}
+html body .table-header h2 { color: var(--grenat); font-weight: 600; }
+html body #compteur { background: var(--lin); color: var(--encre-douce); }
+html body #texte-francais { font-size: 17px; color: var(--encre); }
+html body #texte-francais em { color: var(--grenat); }
+
+/* Mots cliquables */
+html body .mot.actif { outline-color: var(--or); }
+
+/* Tableau */
+html body thead th {
+  background: var(--indigo);
+  color: var(--papier);
+  border-bottom: 0;
+  font-weight: 600;
+}
+html body tbody tr { border-bottom-color: var(--filet); }
+html body tbody tr:hover { background: var(--lin); }
+html body tbody tr.surligné { background: #f6ecd0; box-shadow: inset 3px 0 0 var(--or); }
+html body td.tib-cell { color: var(--grenat); }
+html body td.fr-cell { color: var(--encre); }
+html body #filtre { border-color: var(--filet); border-radius: 4px; }
+html body #filtre:focus { border-color: var(--grenat); }
+
+/* ---------- Cartes de l'accueil ---------- */
+html body .carte {
+  border-radius: 4px;
+  box-shadow: none;
+  border: 1px solid var(--filet);
+}
+html body .carte::before { background: var(--grenat); }
+html body .carte:hover { transform: translateY(-3px); box-shadow: 0 8px 22px rgba(26, 35, 65, 0.10); }
+html body .carte-numero { color: var(--grenat); font-weight: 600; }
+html body .carte-tib { font-size: 24px; line-height: 1.5; }
+html body .carte-fr { font-family: var(--font-heading); font-size: 19px; font-weight: 600; }
+html body .carte-desc { font-size: 12px; color: var(--encre-douce); }
+html body .separateur { background: var(--or); }
+html body .btn-entrer {
+  border-color: var(--grenat);
+  color: var(--grenat);
+  border-radius: 4px;
+  font-weight: 600;
+}
+html body .carte:hover .btn-entrer {
+  background: var(--grenat);
+  border-color: var(--grenat);
+  color: var(--papier);
+}
+html body .intro p { font-size: 15px; color: var(--encre-douce); }
+
+/* Ancien pied de page de l'accueil, remplacé par celui du site */
+html body > footer:not(.ttb-footer) {
+  border-top-color: var(--filet);
+  color: var(--encre-douce);
+  font-family: var(--font-body);
+  font-size: 13px;
+  padding: 18px;
+}
+
+@media (max-width: 720px) {
+  html body > header:not(.ttb-bar) { padding: 32px 22px; }
+  html body > header:not(.ttb-bar) h1 { font-size: 32px; }
+}
